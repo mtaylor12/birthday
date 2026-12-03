@@ -525,7 +525,7 @@ input[type=range].xp-seek::-moz-range-thumb {
     <!-- Title bar -->
     <div class="xp-titlebar" id="player-titlebar">
       <span class="xp-titlebar-icon">🎵</span>
-      <span class="xp-titlebar-text">Guille's Link Playlist</span>
+      <span class="xp-titlebar-text">Retro Link Playlist</span>
       <div class="xp-wbtn xp-wbtn-min" title="Minimize">_</div>
       <div class="xp-wbtn xp-wbtn-max" title="Maximize">▪</div>
       <div class="xp-wbtn xp-wbtn-close" title="Close">✕</div>
@@ -608,28 +608,29 @@ input[type=range].xp-seek::-moz-range-thumb {
 //             the music note placeholder
 // ====================================================================
 const SONGS = [
-  { file: 'Courtyard.mp3',  title: 'Courtyard',  artist: 'Artist Name', art: '' },
-  { file: 'Credits.mp3',    title: 'Credits',    artist: 'Artist Name', art: '' },
-  { file: 'Deku.mp3',       title: 'Deku',       artist: 'Artist Name', art: '' },
-  { file: 'Fairy.mp3',      title: 'Fairy',      artist: 'Artist Name', art: '' },
-  { file: 'Field.mp3',      title: 'Field',      artist: 'Artist Name', art: '' },
-  { file: 'Ganondorf.mp3',  title: 'Ganondorf',  artist: 'Artist Name', art: '' },
-  { file: 'Gerudo.mp3',     title: 'Gerudo',     artist: 'Artist Name', art: '' },
-  { file: 'Kakariko.mp3',   title: 'Kakariko',   artist: 'Artist Name', art: '' },
-  { file: 'Kokiri.mp3',     title: 'Kokiri',     artist: 'Artist Name', art: '' },
-  { file: 'Last.mp3',       title: 'Last',       artist: 'Artist Name', art: '' },
-  { file: 'Lonlon.mp3',     title: 'Lonlon',     artist: 'Artist Name', art: '' },
-  { file: 'Market.mp3',     title: 'Market',     artist: 'Artist Name', art: '' },
-  { file: 'Ocarina.mp3',    title: 'Ocarina',    artist: 'Artist Name', art: '' },
-  { file: 'Race.mp3',       title: 'Race',       artist: 'Artist Name', art: '' },
-  { file: 'Sages.mp3',      title: 'Sages',      artist: 'Artist Name', art: '' },
-  { file: 'Shop.mp3',       title: 'Shop',       artist: 'Artist Name', art: '' },
-  { file: 'Time.mp3',       title: 'Time',       artist: 'Artist Name', art: '' },
-  { file: 'Title.mp3',      title: 'Title',      artist: 'Artist Name', art: '' },
-  { file: 'Windmill.mp3',   title: 'Windmill',   artist: 'Artist Name', art: '' },
-  { file: 'Woods.mp3',      title: 'Woods',      artist: 'Artist Name', art: '' },
-  { file: 'Zora.mp3',       title: 'Zora',       artist: 'Artist Name', art: '' },
+  { file: 'Courtyard.mp3',  title: 'Courtyard',  artist: '', art: '' },
+  { file: 'Credits.mp3',    title: 'Credits',    artist: '', art: '' },
+  { file: 'Deku.mp3',       title: 'Deku',       artist: '', art: '' },
+  { file: 'Fairy.mp3',      title: 'Fairy',      artist: '', art: '' },
+  { file: 'Field.mp3',      title: 'Field',      artist: '', art: '' },
+  { file: 'Ganondorf.mp3',  title: 'Ganondorf',  artist: '', art: '' },
+  { file: 'Gerudo.mp3',     title: 'Gerudo',     artist: '', art: '' },
+  { file: 'Kakariko.mp3',   title: 'Kakariko',   artist: '', art: '' },
+  { file: 'Kokiri.mp3',     title: 'Kokiri',     artist: '', art: '' },
+  { file: 'Last.mp3',       title: 'Last',       artist: '', art: '' },
+  { file: 'Lonlon.mp3',     title: 'Lonlon',     artist: '', art: '' },
+  { file: 'Market.mp3',     title: 'Market',     artist: '', art: '' },
+  { file: 'Ocarina.mp3',    title: 'Ocarina',    artist: '', art: '' },
+  { file: 'Race.mp3',       title: 'Race',       artist: '', art: '' },
+  { file: 'Sages.mp3',      title: 'Sages',      artist: '', art: '' },
+  { file: 'Shop.mp3',       title: 'Shop',       artist: '', art: '' },
+  { file: 'Time.mp3',       title: 'Time',       artist: '', art: '' },
+  { file: 'Title.mp3',      title: 'Title',      artist: '', art: '' },
+  { file: 'Windmill.mp3',   title: 'Windmill',   artist: '', art: '' },
+  { file: 'Woods.mp3',      title: 'Woods',      artist: '', art: '' },
+  { file: 'Zora.mp3',       title: 'Zora',       artist: '', art: '' },
 ];
+
 // ====================================================================
 
 let currentIdx = 0;
