@@ -1,0 +1,827 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>XP SoundBox</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tahoma:wght@400;700&display=swap">
+
+<style>
+/* ============================================================
+   WINDOWS XP LUNA THEME — SoundBox Music Player
+   Layout: XP desktop with taskbar, draggable window, Bliss BG
+   ============================================================ */
+
+/* -- Color tokens -- */
+:root {
+  /* XP Luna palette */
+  --xp-title-top:    #0A246A;
+  --xp-title-mid:    #245EDC;
+  --xp-title-bot:    #3B6FC9;
+  --xp-title-text:   #FFFFFF;
+  --xp-chrome:       #ECE9D8;
+  --xp-chrome-dark:  #D4D0C8;
+  --xp-chrome-edge:  #ACA899;
+  --xp-border-out:   #0A246A;
+  --xp-border-in:    #FFFFFF;
+  --xp-btn-top:      #FFFFFF;
+  --xp-btn-bot:      #E1DFDB;
+  --xp-btn-hover:    #EAF3FB;
+  --xp-btn-active:   #C4D8F5;
+  --xp-btn-border:   #7A9CC0;
+  --xp-close-top:    #E05C5C;
+  --xp-close-bot:    #A80000;
+  --xp-min-top:      #F0C860;
+  --xp-min-bot:      #C87020;
+  --xp-max-top:      #80C840;
+  --xp-max-bot:      #287820;
+  --xp-taskbar-top:  #245EDC;
+  --xp-taskbar-bot:  #0A246A;
+  --xp-start-top:    #60B840;
+  --xp-start-bot:    #287820;
+  --xp-playlist-sel: #245EDC;
+  --xp-playlist-bg:  #FFFFFF;
+  --xp-inset-bg:     #FFFFFF;
+  --xp-inset-border: #7A9CC0;
+  --xp-text:         #000000;
+  --xp-text-dim:     #555555;
+  --xp-progress-fill:#245EDC;
+  --xp-progress-bg:  #D4D0C8;
+
+  color-scheme: light;
+}
+
+/* XP is a deliberately single-theme design — no dark mode */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: 'Tahoma', 'Arial', sans-serif;
+  font-size: 11px;
+  color: var(--xp-text);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #3A6EA5; /* fallback */
+  padding-left: max(0px, env(safe-area-inset-left, 0px));
+  padding-right: max(0px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+
+/* ============================================================
+   BLISS BACKGROUND — CSS gradient approximation
+   ============================================================ */
+#desktop {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Sky */
+  background:
+    /* White fluffy cloud left */
+    radial-gradient(ellipse 220px 90px at 18% 28%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.3) 60%, transparent 100%),
+    radial-gradient(ellipse 140px 60px at 24% 22%, rgba(255,255,255,0.7) 0%, transparent 70%),
+    /* White fluffy cloud right */
+    radial-gradient(ellipse 180px 70px at 78% 20%, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.25) 60%, transparent 100%),
+    radial-gradient(ellipse 100px 50px at 72% 15%, rgba(255,255,255,0.65) 0%, transparent 70%),
+    /* Small cloud center-right */
+    radial-gradient(ellipse 120px 50px at 92% 35%, rgba(255,255,255,0.6) 0%, transparent 70%),
+    /* Green hill — right */
+    radial-gradient(ellipse 90% 55% at 85% 102%, #3A8C20 0%, #4EAA2A 30%, #5DC230 50%, transparent 65%),
+    /* Green hill — left */
+    radial-gradient(ellipse 80% 50% at 15% 105%, #2E7A18 0%, #42961E 30%, #55B028 50%, transparent 65%),
+    /* Main rolling hill */
+    radial-gradient(ellipse 130% 60% at 50% 108%, #3A9020 0%, #50AA28 25%, #68C838 45%, #80D850 55%, transparent 68%),
+    /* Sky gradient */
+    linear-gradient(180deg, #2868C8 0%, #3A80D8 20%, #5098E8 40%, #78B8F0 55%, #A8D4F8 68%, #C8E8FF 75%, #E0F2FF 80%, #A8D068 82%, #78BC40 85%, #50A028 88%, #3A8820 92%, #2A7018 100%);
+}
+
+/* Desktop icons */
+.desktop-icon {
+  position: absolute;
+  top: 16px; right: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: default;
+  width: 68px;
+  padding: 3px;
+}
+.desktop-icon .di-img {
+  font-size: 32px;
+  line-height: 1;
+  filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.5));
+}
+.desktop-icon .di-label {
+  font-size: 11px;
+  color: #fff;
+  text-align: center;
+  text-shadow: 1px 1px 2px #000, -1px -1px 2px #000, 1px -1px 2px #000, -1px 1px 2px #000;
+  line-height: 1.3;
+  padding: 1px 3px;
+}
+.desktop-icon:hover .di-label { background: var(--xp-playlist-sel); border-radius: 1px; }
+
+/* ============================================================
+   XP WINDOW
+   ============================================================ */
+.xp-window {
+  position: absolute;
+  width: 380px;
+  min-width: 300px;
+  /* raised border effect: dark outside, white inside */
+  border: 2px solid var(--xp-border-out);
+  outline: 1px solid var(--xp-border-in);
+  box-shadow: 3px 3px 8px rgba(0,0,0,0.5);
+  border-radius: 6px 6px 4px 4px;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Title bar */
+.xp-titlebar {
+  height: 28px;
+  background: linear-gradient(180deg,
+    var(--xp-title-top)  0%,
+    var(--xp-title-mid) 40%,
+    var(--xp-title-bot) 100%
+  );
+  display: flex;
+  align-items: center;
+  padding: 0 4px 0 6px;
+  gap: 4px;
+  cursor: move;
+  border-radius: 4px 4px 0 0;
+}
+
+.xp-titlebar-icon { font-size: 14px; flex-shrink: 0; }
+
+.xp-titlebar-text {
+  flex: 1;
+  color: var(--xp-title-text);
+  font-weight: 700;
+  font-size: 12px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Title bar buttons */
+.xp-wbtn {
+  width: 21px;
+  height: 21px;
+  border-radius: 3px;
+  border: 1px solid rgba(0,0,0,0.4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  color: #fff;
+  text-shadow: 1px 1px 1px rgba(0,0,0,0.6);
+}
+.xp-wbtn-min {
+  background: linear-gradient(180deg, var(--xp-min-top), var(--xp-min-bot));
+}
+.xp-wbtn-max {
+  background: linear-gradient(180deg, var(--xp-max-top), var(--xp-max-bot));
+}
+.xp-wbtn-close {
+  background: linear-gradient(180deg, var(--xp-close-top), var(--xp-close-bot));
+  margin-left: 2px;
+}
+.xp-wbtn:hover { filter: brightness(1.15); }
+.xp-wbtn:active { filter: brightness(0.9); transform: translate(1px,1px); }
+
+/* Window body */
+.xp-body {
+  background: var(--xp-chrome);
+  padding: 10px;
+}
+
+/* ============================================================
+   PLAYER INTERNALS
+   ============================================================ */
+
+/* Album art */
+.player-art {
+  width: 100%;
+  height: 130px;
+  background: var(--xp-chrome-dark);
+  border: 2px inset var(--xp-chrome-edge);
+  border-style: solid;
+  border-color: var(--xp-chrome-edge) #fff #fff var(--xp-chrome-edge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  overflow: hidden;
+  font-size: 52px;
+  position: relative;
+}
+.player-art img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+/* Track info — inset box */
+.player-info {
+  background: var(--xp-inset-bg);
+  border: 1px solid;
+  border-color: var(--xp-chrome-edge) #fff #fff var(--xp-chrome-edge);
+  padding: 4px 8px;
+  margin-bottom: 8px;
+}
+.player-track-name {
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.player-artist {
+  font-size: 11px;
+  color: var(--xp-text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.player-index {
+  font-size: 10px;
+  color: var(--xp-text-dim);
+  text-align: right;
+  margin-top: 1px;
+}
+
+/* Progress */
+.player-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--xp-text-dim);
+  margin-bottom: 2px;
+}
+
+/* XP-style seek bar */
+input[type=range].xp-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  margin-bottom: 6px;
+}
+input[type=range].xp-seek::-webkit-slider-runnable-track {
+  height: 5px;
+  background: linear-gradient(180deg, var(--xp-chrome-edge), var(--xp-chrome-dark));
+  border: 1px solid var(--xp-chrome-edge);
+  border-radius: 2px;
+}
+input[type=range].xp-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px; height: 20px;
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--xp-chrome) 40%, var(--xp-chrome-dark) 100%);
+  border: 1px solid var(--xp-chrome-edge);
+  border-radius: 2px;
+  margin-top: -8px;
+  cursor: pointer;
+  box-shadow: 1px 0 1px rgba(0,0,0,0.2);
+}
+input[type=range].xp-seek::-moz-range-track {
+  height: 5px;
+  background: linear-gradient(180deg, var(--xp-chrome-edge), var(--xp-chrome-dark));
+  border-radius: 2px;
+}
+input[type=range].xp-seek::-moz-range-thumb {
+  width: 11px; height: 20px;
+  background: linear-gradient(180deg, #fff 0%, var(--xp-chrome) 40%, var(--xp-chrome-dark) 100%);
+  border: 1px solid var(--xp-chrome-edge);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+/* Volume row */
+.player-volume-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 11px;
+}
+.player-volume-row input[type=range].xp-seek { flex: 1; height: 14px; }
+.player-volume-row input[type=range].xp-seek::-webkit-slider-thumb { height: 16px; margin-top: -6px; }
+
+/* Controls */
+.player-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+/* XP-style push button */
+.xp-btn {
+  font-family: 'Tahoma', 'Arial', sans-serif;
+  font-size: 18px;
+  min-width: 36px;
+  height: 28px;
+  padding: 0 8px;
+  background: linear-gradient(180deg, var(--xp-btn-top), var(--xp-btn-bot));
+  border: 1px solid var(--xp-btn-border);
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 1px 2px rgba(0,0,0,0.2);
+  line-height: 1;
+  color: var(--xp-text);
+}
+.xp-btn:hover {
+  background: linear-gradient(180deg, var(--xp-btn-hover), #C8DCF0);
+  border-color: #245EDC;
+}
+.xp-btn:active {
+  background: linear-gradient(180deg, var(--xp-btn-active), #A0C0E8);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);
+  transform: translate(1px,1px);
+}
+.xp-btn.active-btn {
+  background: linear-gradient(180deg, var(--xp-btn-active), #A0C0E8);
+  border-color: #245EDC;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);
+}
+.xp-btn.play-btn { min-width: 48px; }
+
+/* Divider */
+.xp-rule {
+  border: none;
+  border-top: 1px solid var(--xp-chrome-edge);
+  border-bottom: 1px solid #fff;
+  margin: 6px 0;
+}
+
+/* Playlist */
+.playlist-label {
+  font-weight: 700;
+  font-size: 11px;
+  margin-bottom: 3px;
+  color: var(--xp-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.player-playlist {
+  max-height: 108px;
+  overflow-y: auto;
+  background: var(--xp-playlist-bg);
+  border: 1px solid var(--xp-chrome-edge);
+  border-color: var(--xp-chrome-edge) #fff #fff var(--xp-chrome-edge);
+}
+/* XP scrollbar */
+.player-playlist::-webkit-scrollbar { width: 16px; }
+.player-playlist::-webkit-scrollbar-track {
+  background: var(--xp-chrome-dark);
+  border-left: 1px solid var(--xp-chrome-edge);
+}
+.player-playlist::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #fff, var(--xp-chrome-dark));
+  border: 1px solid var(--xp-chrome-edge);
+  border-radius: 2px;
+  min-height: 20px;
+}
+.playlist-item {
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-bottom: 1px solid #F0EEE8;
+}
+.playlist-item:last-child { border-bottom: none; }
+.playlist-item:hover { background: #DCE8F8; }
+.playlist-item.active {
+  background: var(--xp-playlist-sel);
+  color: #fff;
+}
+.pl-num {
+  color: var(--xp-text-dim);
+  margin-right: 5px;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.playlist-item.active .pl-num { color: rgba(255,255,255,0.7); }
+
+/* ============================================================
+   TASKBAR
+   ============================================================ */
+#taskbar {
+  height: 30px;
+  background: linear-gradient(180deg, var(--xp-taskbar-top), var(--xp-taskbar-bot));
+  border-top: 1px solid #6080C0;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  gap: 4px;
+  flex-shrink: 0;
+  z-index: 100;
+  padding-left: max(4px, env(safe-area-inset-left, 0px));
+  padding-right: max(4px, env(safe-area-inset-right, 0px));
+}
+
+/* Start button */
+#start-btn {
+  height: 24px;
+  background: linear-gradient(180deg, var(--xp-start-top), var(--xp-start-bot));
+  border: 1px solid #1A6010;
+  border-radius: 10px;
+  padding: 0 10px 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  font-family: 'Tahoma', sans-serif;
+  text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 1px 2px rgba(0,0,0,0.3);
+  letter-spacing: 0.03em;
+  user-select: none;
+}
+#start-btn:hover { filter: brightness(1.1); }
+#start-btn:active { filter: brightness(0.9); }
+.start-logo { font-size: 15px; }
+
+/* Quick launch / task area */
+.taskbar-sep {
+  width: 1px;
+  height: 20px;
+  background: rgba(255,255,255,0.2);
+  margin: 0 3px;
+  flex-shrink: 0;
+}
+
+/* Active task button */
+.task-btn {
+  height: 22px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 2px;
+  padding: 0 8px;
+  color: #fff;
+  font-family: 'Tahoma', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 5px;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.task-btn:hover { background: rgba(255,255,255,0.2); }
+
+/* System tray */
+#sys-tray {
+  margin-left: auto;
+  height: 22px;
+  background: linear-gradient(180deg, #1050A8, #0A3080);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 2px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.tray-icon { font-size: 13px; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 440px) {
+  .xp-window { width: calc(100vw - 20px); min-width: unset; }
+}
+</style>
+
+<!-- ======================================================== DESKTOP -->
+<div id="desktop">
+
+  <div class="desktop-icon">
+    <div class="di-img">🎵</div>
+    <div class="di-label">SoundBox</div>
+  </div>
+
+  <!-- ============================================================
+       XP MUSIC PLAYER WINDOW
+       ============================================================ -->
+  <div class="xp-window" id="player-window">
+
+    <!-- Title bar -->
+    <div class="xp-titlebar" id="player-titlebar">
+      <span class="xp-titlebar-icon">🎵</span>
+      <span class="xp-titlebar-text">Guille's Link Playlist</span>
+      <div class="xp-wbtn xp-wbtn-min" title="Minimize">_</div>
+      <div class="xp-wbtn xp-wbtn-max" title="Maximize">▪</div>
+      <div class="xp-wbtn xp-wbtn-close" title="Close">✕</div>
+    </div>
+
+    <!-- Window body -->
+    <div class="xp-body">
+
+      <!-- Album art -->
+      <div class="player-art" id="player-art">
+        <span id="art-placeholder">🎵</span>
+        <img id="art-img" src="" alt="Album art" hidden>
+      </div>
+
+      <!-- Track info -->
+      <div class="player-info">
+        <div class="player-track-name" id="track-name">No track loaded</div>
+        <div class="player-artist" id="track-artist">—</div>
+        <div class="player-index" id="track-index">0 / 0</div>
+      </div>
+
+      <!-- Progress -->
+      <div class="player-times">
+        <span id="time-current">0:00</span>
+        <span id="time-total">0:00</span>
+      </div>
+      <input type="range" class="xp-seek" id="seek-bar" min="0" max="100" value="0">
+
+      <!-- Volume -->
+      <div class="player-volume-row">
+        <span>🔈</span>
+        <input type="range" class="xp-seek" id="vol-bar" min="0" max="1" step="0.01" value="0.8">
+        <span>🔊</span>
+      </div>
+
+      <!-- Controls -->
+      <div class="player-controls">
+        <button class="xp-btn" id="btn-prev" title="Previous">⏮</button>
+        <button class="xp-btn play-btn" id="btn-play" title="Play / Pause">▶</button>
+        <button class="xp-btn" id="btn-next" title="Next">⏭</button>
+        <button class="xp-btn" id="btn-loop" title="Loop">🔁</button>
+      </div>
+
+      <hr class="xp-rule">
+
+      <!-- Playlist -->
+      <div class="playlist-label">Playlist</div>
+      <div class="player-playlist" id="playlist"></div>
+
+    </div><!-- /xp-body -->
+  </div><!-- /xp-window -->
+
+</div><!-- /desktop -->
+
+<!-- ======================================================== TASKBAR -->
+<div id="taskbar">
+  <div id="start-btn">
+    <span class="start-logo">⊞</span>
+    <span>start</span>
+  </div>
+  <div class="taskbar-sep"></div>
+  <div class="task-btn">🎵 SoundBox</div>
+  <div id="sys-tray">
+    <span class="tray-icon">🔊</span>
+    <span id="menu-clock">12:00 PM</span>
+  </div>
+</div>
+
+<audio id="audio-el"></audio>
+
+<script>
+// ====================================================================
+//  ★  EDIT YOUR SONGS HERE  ★
+//  Each entry needs:
+//    file   : filename of the audio file (mp3, ogg, wav, m4a, etc.)
+//             Place the file in the same folder as this HTML file.
+//    title  : track name shown in the player
+//    artist : artist / album shown below the title
+//    art    : (optional) image filename for album art — leave '' for
+//             the music note placeholder
+// ====================================================================
+const SONGS = [
+  { file: 'Courtyard.mp3',  title: 'Courtyard',  artist: 'Artist Name', art: '' },
+  { file: 'Credits.mp3',    title: 'Credits',    artist: 'Artist Name', art: '' },
+  { file: 'Deku.mp3',       title: 'Deku',       artist: 'Artist Name', art: '' },
+  { file: 'Fairy.mp3',      title: 'Fairy',      artist: 'Artist Name', art: '' },
+  { file: 'Field.mp3',      title: 'Field',      artist: 'Artist Name', art: '' },
+  { file: 'Ganondorf.mp3',  title: 'Ganondorf',  artist: 'Artist Name', art: '' },
+  { file: 'Gerudo.mp3',     title: 'Gerudo',     artist: 'Artist Name', art: '' },
+  { file: 'Kakariko.mp3',   title: 'Kakariko',   artist: 'Artist Name', art: '' },
+  { file: 'Kokiri.mp3',     title: 'Kokiri',     artist: 'Artist Name', art: '' },
+  { file: 'Last.mp3',       title: 'Last',       artist: 'Artist Name', art: '' },
+  { file: 'Lonlon.mp3',     title: 'Lonlon',     artist: 'Artist Name', art: '' },
+  { file: 'Market.mp3',     title: 'Market',     artist: 'Artist Name', art: '' },
+  { file: 'Ocarina.mp3',    title: 'Ocarina',    artist: 'Artist Name', art: '' },
+  { file: 'Race.mp3',       title: 'Race',       artist: 'Artist Name', art: '' },
+  { file: 'Sages.mp3',      title: 'Sages',      artist: 'Artist Name', art: '' },
+  { file: 'Shop.mp3',       title: 'Shop',       artist: 'Artist Name', art: '' },
+  { file: 'Time.mp3',       title: 'Time',       artist: 'Artist Name', art: '' },
+  { file: 'Title.mp3',      title: 'Title',      artist: 'Artist Name', art: '' },
+  { file: 'Windmill.mp3',   title: 'Windmill',   artist: 'Artist Name', art: '' },
+  { file: 'Woods.mp3',      title: 'Woods',      artist: 'Artist Name', art: '' },
+  { file: 'Zora.mp3',       title: 'Zora',       artist: 'Artist Name', art: '' },
+];
+// ====================================================================
+
+let currentIdx = 0;
+let isPlaying  = false;
+let isLooping  = false;
+
+const audio       = document.getElementById('audio-el');
+const btnPlay     = document.getElementById('btn-play');
+const btnPrev     = document.getElementById('btn-prev');
+const btnNext     = document.getElementById('btn-next');
+const btnLoop     = document.getElementById('btn-loop');
+const seekBar     = document.getElementById('seek-bar');
+const volBar      = document.getElementById('vol-bar');
+const trackName   = document.getElementById('track-name');
+const trackArtist = document.getElementById('track-artist');
+const trackIndex  = document.getElementById('track-index');
+const timeCur     = document.getElementById('time-current');
+const timeTotal   = document.getElementById('time-total');
+const playlist    = document.getElementById('playlist');
+const artImg      = document.getElementById('art-img');
+const artPH       = document.getElementById('art-placeholder');
+
+// ── Build playlist ──────────────────────────────────────────────────
+function buildPlaylist() {
+  playlist.innerHTML = '';
+  SONGS.forEach((song, i) => {
+    const item = document.createElement('div');
+    item.className = 'playlist-item' + (i === currentIdx ? ' active' : '');
+    item.innerHTML = `<span class="pl-num">${i + 1}.</span>${song.title} — <em>${song.artist}</em>`;
+    item.addEventListener('click', () => loadTrack(i, true));
+    playlist.appendChild(item);
+  });
+}
+
+// ── Load track ──────────────────────────────────────────────────────
+function loadTrack(idx, autoplay) {
+  if (!SONGS.length) return;
+  currentIdx = ((idx % SONGS.length) + SONGS.length) % SONGS.length;
+  const song = SONGS[currentIdx];
+
+  audio.src = song.file;
+  audio.load();
+
+  trackName.textContent   = song.title;
+  trackArtist.textContent = song.artist;
+  trackIndex.textContent  = `${currentIdx + 1} / ${SONGS.length}`;
+
+  if (song.art) {
+    artImg.src = song.art;
+    artImg.hidden = false;
+    artPH.style.display = 'none';
+  } else {
+    artImg.hidden = true;
+    artPH.style.display = '';
+  }
+
+  document.querySelectorAll('.playlist-item').forEach((el, i) => {
+    el.classList.toggle('active', i === currentIdx);
+  });
+
+  seekBar.value = 0;
+  timeCur.textContent  = '0:00';
+  timeTotal.textContent = '0:00';
+
+  if (autoplay) {
+    audio.play().then(() => { isPlaying = true; updatePlayBtn(); }).catch(() => {});
+  } else {
+    isPlaying = false;
+    updatePlayBtn();
+  }
+}
+
+// ── Play / Pause ────────────────────────────────────────────────────
+function togglePlay() {
+  if (!SONGS.length) return;
+  if (!audio.src || audio.src === window.location.href) {
+    loadTrack(0, true); return;
+  }
+  if (isPlaying) {
+    audio.pause(); isPlaying = false;
+  } else {
+    audio.play().catch(() => {}); isPlaying = true;
+  }
+  updatePlayBtn();
+}
+
+function updatePlayBtn() {
+  btnPlay.textContent = isPlaying ? '⏸' : '▶';
+}
+
+// ── Seek ────────────────────────────────────────────────────────────
+audio.addEventListener('timeupdate', () => {
+  if (!audio.duration) return;
+  seekBar.value = (audio.currentTime / audio.duration) * 100;
+  timeCur.textContent  = fmt(audio.currentTime);
+  timeTotal.textContent = fmt(audio.duration);
+});
+
+seekBar.addEventListener('input', () => {
+  if (audio.duration) audio.currentTime = (seekBar.value / 100) * audio.duration;
+});
+
+// ── Volume ──────────────────────────────────────────────────────────
+audio.volume = parseFloat(volBar.value);
+volBar.addEventListener('input', () => { audio.volume = parseFloat(volBar.value); });
+
+// ── Auto-advance / end ──────────────────────────────────────────────
+audio.addEventListener('ended', () => loadTrack(currentIdx + 1, true));
+audio.addEventListener('play',  () => { isPlaying = true;  updatePlayBtn(); });
+audio.addEventListener('pause', () => { isPlaying = false; updatePlayBtn(); });
+
+// ── Buttons ─────────────────────────────────────────────────────────
+btnPlay.addEventListener('click', togglePlay);
+btnPrev.addEventListener('click', () => loadTrack(currentIdx - 1, isPlaying));
+btnNext.addEventListener('click', () => loadTrack(currentIdx + 1, isPlaying));
+btnLoop.addEventListener('click', () => {
+  isLooping = !isLooping;
+  audio.loop = isLooping;
+  btnLoop.classList.toggle('active-btn', isLooping);
+});
+
+// ── Time formatter ──────────────────────────────────────────────────
+function fmt(s) {
+  if (isNaN(s)) return '0:00';
+  const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+  return `${m}:${sec.toString().padStart(2, '0')}`;
+}
+
+// ── Clock ────────────────────────────────────────────────────────────
+function updateClock() {
+  document.getElementById('menu-clock').textContent =
+    new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true });
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// ── Draggable window ─────────────────────────────────────────────────
+(function () {
+  const win = document.getElementById('player-window');
+  const bar = document.getElementById('player-titlebar');
+  let dragging = false, ox = 0, oy = 0;
+
+  // Centre window on load
+  const desktop = document.getElementById('desktop');
+  const dr = desktop.getBoundingClientRect();
+  win.style.position = 'absolute';
+  win.style.left = Math.max(0, (dr.width  - win.offsetWidth)  / 2) + 'px';
+  win.style.top  = Math.max(0, (dr.height - win.offsetHeight) / 2) + 'px';
+
+  bar.addEventListener('mousedown', e => {
+    dragging = true;
+    const r = win.getBoundingClientRect();
+    ox = e.clientX - r.left;
+    oy = e.clientY - r.top;
+    e.preventDefault();
+  });
+
+  // Touch support
+  bar.addEventListener('touchstart', e => {
+    dragging = true;
+    const t = e.touches[0];
+    const r = win.getBoundingClientRect();
+    ox = t.clientX - r.left;
+    oy = t.clientY - r.top;
+  }, { passive: true });
+
+  document.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const dr = document.getElementById('desktop').getBoundingClientRect();
+    const nx = Math.max(0, Math.min(e.clientX - ox, dr.width  - win.offsetWidth));
+    const ny = Math.max(0, Math.min(e.clientY - oy, dr.height - win.offsetHeight));
+    win.style.left = nx + 'px';
+    win.style.top  = ny + 'px';
+  });
+
+  document.addEventListener('touchmove', e => {
+    if (!dragging) return;
+    const t = e.touches[0];
+    const dr = document.getElementById('desktop').getBoundingClientRect();
+    const nx = Math.max(0, Math.min(t.clientX - ox, dr.width  - win.offsetWidth));
+    const ny = Math.max(0, Math.min(t.clientY - oy, dr.height - win.offsetHeight));
+    win.style.left = nx + 'px';
+    win.style.top  = ny + 'px';
+  }, { passive: true });
+
+  document.addEventListener('mouseup',  () => { dragging = false; });
+  document.addEventListener('touchend', () => { dragging = false; });
+})();
+
+// ── Init ─────────────────────────────────────────────────────────────
+buildPlaylist();
+if (SONGS.length > 0) loadTrack(0, false);
+</script>
+
+</body></html>
